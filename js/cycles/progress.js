@@ -195,7 +195,7 @@ function finalNoticeKey(cycle) {
 
 function dismissFinalPeriodNotice() {
   const cycle = getActiveCycle();
-  if (cycle) sessionStorage.setItem(finalNoticeKey(cycle), '1');
+  if (cycle) localStorage.setItem(finalNoticeKey(cycle), '1');
   const overlay = document.getElementById('final-period-overlay');
   if (overlay) overlay.hidden = true;
 }
@@ -205,7 +205,7 @@ function renderFinalPeriodNotice(cycle, progress) {
   const mainApp = document.getElementById('main-app');
   const insideSelectedTeam = !!(session && session.username && session.teamCode && mainApp && !mainApp.hidden);
 
-  if (!insideSelectedTeam || !cycle || currentView !== 'tracker' || progress.periodsRemaining !== 1 || sessionStorage.getItem(finalNoticeKey(cycle)) === '1') {
+  if (!insideSelectedTeam || !cycle || currentView !== 'tracker' || progress.periodsRemaining !== 1 || localStorage.getItem(finalNoticeKey(cycle)) === '1') {
     overlay.hidden = true;
     return;
   }
